@@ -18,6 +18,7 @@
 #
 # Optional overrides:
 #
+#   IMPL              implementation to drive        (default: go; values: go|ts)
 #   DOMAIN_A          first domain                   (default: schlepping.icu)
 #   HOST_A            first domain's server hostname (default: semp.schlepping.icu)
 #   DOMAIN_B          second domain                  (default: semp.dev)
@@ -40,9 +41,13 @@ BOB_PASSWORD="${BOB_PASSWORD:?BOB_PASSWORD must be set}"
 SUITE="${SUITE:-}"
 FEDERATION_DELAY="${FEDERATION_DELAY:-2}"
 
-CLIENT_REPO="${CLIENT_REPO:-$(cd "$(dirname "$0")/.." && pwd)}"
+IMPL="${IMPL:-go}"
+CLIENT_REPO="${CLIENT_REPO:-$(cd "$(dirname "$0")/../.." && pwd)}"
 WORK_DIR="${WORK_DIR:-$(mktemp -d -t semp-fed.XXXXXX)}"
-CLIENT_BIN="${WORK_DIR}/semp-client"
+case "${IMPL}" in
+    go|ts) ;;
+    *) printf 'ERROR: IMPL must be go or ts (got %s)\n' "${IMPL}" >&2; exit 1 ;;
+esac
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -66,9 +71,24 @@ trap cleanup EXIT
 # ---------------------------------------------------------------------------
 # 1. Build the client
 
-log "building semp-client from ${CLIENT_REPO}"
-( cd "${CLIENT_REPO}" && go build -o "${CLIENT_BIN}" ./cmd/semp-client/ )
-[[ -x "${CLIENT_BIN}" ]] || err "build did not produce ${CLIENT_BIN}"
+# CLIENT_BIN_CMD is a bash array so we can prefix `node` to the TS impl.
+declare -a CLIENT_BIN_CMD
+case "${IMPL}" in
+    go)
+        log "building semp-client (go) from ${CLIENT_REPO}/impl/go"
+        BIN="${WORK_DIR}/semp-client"
+        ( cd "${CLIENT_REPO}/impl/go" && go build -o "${BIN}" ./cmd/semp-client/ )
+        [[ -x "${BIN}" ]] || err "build did not produce ${BIN}"
+        CLIENT_BIN_CMD=("${BIN}")
+        ;;
+    ts)
+        log "building semp-client (ts) from ${CLIENT_REPO}/impl/ts"
+        ( cd "${CLIENT_REPO}/impl/ts" && npm install --silent && npm run build --silent )
+        BUNDLE="${CLIENT_REPO}/impl/ts/dist/cli.js"
+        [[ -f "${BUNDLE}" ]] || err "build did not produce ${BUNDLE}"
+        CLIENT_BIN_CMD=("node" "${BUNDLE}")
+        ;;
+esac
 
 # ---------------------------------------------------------------------------
 # 2. Write configs
@@ -106,7 +126,7 @@ register() {
     local cfg="${WORK_DIR}/${user}-${domain}.toml"
     local out="${WORK_DIR}/${user}-${domain}-register.log"
     log "registering ${user}@${domain}"
-    if ! "${CLIENT_BIN}" -config "${cfg}" register -password "${pw}" >"${out}" 2>&1; then
+    if ! "${CLIENT_BIN_CMD[@]}" -config "${cfg}" register -password "${pw}" >"${out}" 2>&1; then
         cat "${out}"
         err "register failed for ${user}@${domain}"
     fi
@@ -137,7 +157,7 @@ run_case() {
     log "[${label}] ${sender_addr} -> ${recipient_addr}"
 
     local send_log="${WORK_DIR}/${label}-send.log"
-    if ! "${CLIENT_BIN}" -config "${sender_cfg}" send \
+    if ! "${CLIENT_BIN_CMD[@]}" -config "${sender_cfg}" send \
             -to "${recipient_addr}" \
             -subject "${subject}" \
             -body "${body}" >"${send_log}" 2>&1; then
@@ -153,7 +173,7 @@ run_case() {
     sleep "${FEDERATION_DELAY}"
 
     local fetch_log="${WORK_DIR}/${label}-fetch.log"
-    if ! "${CLIENT_BIN}" -config "${recipient_cfg}" fetch >"${fetch_log}" 2>&1; then
+    if ! "${CLIENT_BIN_CMD[@]}" -config "${recipient_cfg}" fetch >"${fetch_log}" 2>&1; then
         ko "${label}: fetch command exited non-zero"
         return
     fi

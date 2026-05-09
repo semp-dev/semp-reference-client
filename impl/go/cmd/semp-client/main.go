@@ -23,9 +23,9 @@ import (
 	"semp.dev/semp-go/envelope"
 	"semp.dev/semp-go/keys"
 
-	"semp.dev/semp-reference-client/internal/client"
-	"semp.dev/semp-reference-client/internal/config"
-	"semp.dev/semp-reference-client/internal/store"
+	"semp.dev/semp-reference-client/impl/go/internal/client"
+	"semp.dev/semp-reference-client/impl/go/internal/config"
+	"semp.dev/semp-reference-client/impl/go/internal/store"
 )
 
 const usage = `semp-client — SEMP reference client

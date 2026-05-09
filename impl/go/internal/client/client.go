@@ -20,8 +20,8 @@ import (
 	"semp.dev/semp-go/transport/h2"
 	"semp.dev/semp-go/transport/ws"
 
-	"semp.dev/semp-reference-client/internal/config"
-	"semp.dev/semp-reference-client/internal/store"
+	"semp.dev/semp-reference-client/impl/go/internal/config"
+	"semp.dev/semp-reference-client/impl/go/internal/store"
 )
 
 // Client manages a single SEMP session with the user's home server.
