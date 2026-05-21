@@ -2,7 +2,7 @@
 
 Reference SEMP client implementations. Demonstrates the full client-side protocol lifecycle: key registration, handshake, encrypted envelope composition, submission, fetching, decryption, key requests, session rekeying, and `.semp` import/export.
 
-This repo is **CLI-only**. Reference implementations exist to demonstrate protocol behavior, not user experience; build your own GUI on top of these libraries.
+This repo is **CLI-only**. Reference implementations exist to demonstrate protocol behavior; build your own GUI on top of these libraries.
 
 ## Layout
 

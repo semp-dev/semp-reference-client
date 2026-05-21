@@ -18,4 +18,4 @@ same config schema (`shared/config/`), the same SQLite schema
 | Background session rekey | yes | yes |
 
 Both impls are CLI-only. There is no GUI in either implementation;
-reference impls demonstrate protocol behavior, not UX.
+the reference impls are here to demonstrate protocol behavior.
