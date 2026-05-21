@@ -181,7 +181,7 @@ func (c *Client) Connect(ctx context.Context) error {
 		return fmt.Errorf("client: load identity key: %w", err)
 	}
 	if idFP == "" {
-		return fmt.Errorf("client: no identity key found for %s — run 'register' first", c.Cfg.Identity)
+		return fmt.Errorf("client: no identity key found for %s -- run 'register' first", c.Cfg.Identity)
 	}
 	c.identityFP = idFP
 

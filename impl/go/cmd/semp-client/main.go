@@ -28,7 +28,7 @@ import (
 	"semp.dev/semp-reference-client/impl/go/internal/store"
 )
 
-const usage = `semp-client — SEMP reference client
+const usage = `semp-client -- SEMP reference client
 
 Usage:
   semp-client [flags] <command> [command-flags]

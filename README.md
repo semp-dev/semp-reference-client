@@ -33,7 +33,7 @@ Each implementation reads the same TOML config shape (`shared/config/`), the sam
 
 ### Federation smoke test
 
-Drives a four-direction (same-domain × cross-domain × A→B + B→A) test against a live two-server federation:
+Drives a four-direction (same-domain × cross-domain × A->B + B->A) test against a live two-server federation:
 
     IMPL=go ALICE_PASSWORD=... BOB_PASSWORD=... shared/scripts/test-federation.sh
     IMPL=ts ALICE_PASSWORD=... BOB_PASSWORD=... shared/scripts/test-federation.sh
@@ -46,12 +46,12 @@ The Go and TS client implementations are wire-compatible with each other and wit
 
 | Scenario | Verdict |
 |---|---|
-| Go client against Go server (same-impl loop) | ✅ |
-| TS client against TS server (same-impl loop) | ✅ |
-| TS client against Go server | ✅ |
-| Go client against TS server | ✅ |
-| TS-signed envelope decoded by Go reader | ✅ (`sender_signature` verifies cross-impl) |
-| Go-signed envelope decoded by TS reader | ✅ (reverse direction also passes) |
+| Go client against Go server (same-impl loop) | pass |
+| TS client against TS server (same-impl loop) | pass |
+| TS client against Go server | pass |
+| Go client against TS server | pass |
+| TS-signed envelope decoded by Go reader | pass (`sender_signature` verifies cross-impl) |
+| Go-signed envelope decoded by TS reader | pass (reverse direction also passes) |
 
 **Versions** (the four pieces that have to agree byte-for-byte): `semp-go v0.5.1`, `semp-ts v0.5.2`, `semp-reference-server master`, `semp-reference-client` (this repo) `master`. Each impl reads the same TOML, the same SQLite schema, and the same cross-language test vectors at `semp-spec/vectors/v1.0.0/`.
 

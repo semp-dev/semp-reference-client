@@ -106,7 +106,7 @@ func (c *Client) Fetch(ctx context.Context) ([]DecryptedMessage, error) {
 		b := res.Brief
 		enc := res.Enclosure
 		if !res.SenderSignatureVerified {
-			c.Log.Warn("sender_signature unverified — content shown but origin is NOT authenticated",
+			c.Log.Warn("sender_signature unverified -- content shown but origin is NOT authenticated",
 				"postmark_id", env.Postmark.ID,
 				"from", string(b.From),
 				"err", res.SenderSignatureError)
