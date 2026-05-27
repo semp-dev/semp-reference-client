@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"semp.dev/semp-go/session"
+	"github.com/semp-dev/semp-go/session"
 )
 
 // AutoRekey starts a background goroutine that rekeys the session at 80%

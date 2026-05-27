@@ -9,7 +9,7 @@ This repo is **CLI-only**. Reference implementations exist to demonstrate protoc
 ```
 shared/        # language-neutral assets (config schema, SQL DDL, docs, scripts)
 impl/
-  go/          # Go implementation (built on semp.dev/semp-go)
+  go/          # Go implementation (built on github.com/semp-dev/semp-go)
   ts/          # TypeScript implementation (built on @sempdev/semp)
 docker/        # multi-stage Dockerfiles + docker-compose.yml
 ```

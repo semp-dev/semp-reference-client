@@ -1,6 +1,6 @@
 # impl/go
 
-Go implementation of the reference SEMP client. Built on `semp.dev/semp-go`.
+Go implementation of the reference SEMP client. Built on `github.com/semp-dev/semp-go`.
 
 ## Build
 

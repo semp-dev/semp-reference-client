@@ -18,14 +18,14 @@ import (
 	"strings"
 	"time"
 
-	"semp.dev/semp-go/brief"
-	"semp.dev/semp-go/crypto"
-	"semp.dev/semp-go/envelope"
-	"semp.dev/semp-go/keys"
+	"github.com/semp-dev/semp-go/brief"
+	"github.com/semp-dev/semp-go/crypto"
+	"github.com/semp-dev/semp-go/envelope"
+	"github.com/semp-dev/semp-go/keys"
 
-	"semp.dev/semp-reference-client/impl/go/internal/client"
-	"semp.dev/semp-reference-client/impl/go/internal/config"
-	"semp.dev/semp-reference-client/impl/go/internal/store"
+	"github.com/semp-dev/semp-reference-client/impl/go/internal/client"
+	"github.com/semp-dev/semp-reference-client/impl/go/internal/config"
+	"github.com/semp-dev/semp-reference-client/impl/go/internal/store"
 )
 
 const usage = `semp-client -- SEMP reference client

@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"semp.dev/semp-go/keys"
+	"github.com/semp-dev/semp-go/keys"
 )
 
 // SQLiteStore implements keys.PrivateStore backed by SQLite. It also

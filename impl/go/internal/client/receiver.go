@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"time"
 
-	"semp.dev/semp-go/brief"
-	"semp.dev/semp-go/delivery"
-	"semp.dev/semp-go/envelope"
-	"semp.dev/semp-go/keys"
+	"github.com/semp-dev/semp-go/brief"
+	"github.com/semp-dev/semp-go/delivery"
+	"github.com/semp-dev/semp-go/envelope"
+	"github.com/semp-dev/semp-go/keys"
 )
 
 // DecryptedMessage holds the decrypted contents of an envelope.

@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"log/slog"
 
-	"semp.dev/semp-go/crypto"
-	"semp.dev/semp-go/keys"
-	"semp.dev/semp-reference-client/impl/go/internal/store"
+	"github.com/semp-dev/semp-go/crypto"
+	"github.com/semp-dev/semp-go/keys"
+	"github.com/semp-dev/semp-reference-client/impl/go/internal/store"
 )
 
 // EnsureKeys generates identity (Ed25519) and encryption (KEM) key pairs

@@ -12,16 +12,16 @@ import (
 	"net/http"
 	"strings"
 
-	"semp.dev/semp-go/crypto"
-	"semp.dev/semp-go/handshake"
-	"semp.dev/semp-go/keys"
-	"semp.dev/semp-go/session"
-	"semp.dev/semp-go/transport"
-	"semp.dev/semp-go/transport/h2"
-	"semp.dev/semp-go/transport/ws"
+	"github.com/semp-dev/semp-go/crypto"
+	"github.com/semp-dev/semp-go/handshake"
+	"github.com/semp-dev/semp-go/keys"
+	"github.com/semp-dev/semp-go/session"
+	"github.com/semp-dev/semp-go/transport"
+	"github.com/semp-dev/semp-go/transport/h2"
+	"github.com/semp-dev/semp-go/transport/ws"
 
-	"semp.dev/semp-reference-client/impl/go/internal/config"
-	"semp.dev/semp-reference-client/impl/go/internal/store"
+	"github.com/semp-dev/semp-reference-client/impl/go/internal/config"
+	"github.com/semp-dev/semp-reference-client/impl/go/internal/store"
 )
 
 // Client manages a single SEMP session with the user's home server.
